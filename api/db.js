@@ -164,6 +164,8 @@ export function getFullState(tripId) {
   const badges = db.prepare('SELECT * FROM badges WHERE trip_id = ? ORDER BY dia_fecha').all(tripId)
     .map((b) => ({ ...b, conseguida: !!b.conseguida_at }));
 
+  const settings = getSettings(tripId);
+
   return {
     trip: {
       id: trip.id,
@@ -172,6 +174,9 @@ export function getFullState(tripId) {
       jugador_titulo: trip.jugador_titulo,
       fecha_inicio: trip.fecha_inicio,
       fecha_fin: trip.fecha_fin,
+    },
+    ajustes: {
+      premios_restan_doblones: settings ? !!settings.premios_restan_doblones : true,
     },
     saldo,
     days,
