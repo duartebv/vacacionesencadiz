@@ -1,9 +1,36 @@
+import { useState } from 'react';
 import { useApp } from './lib/store';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 export function Coins({ n }) {
   return (
     <div className="coins"><span className="coin" /><span>{n}</span></div>
+  );
+}
+
+// Avatar de Iago con menú para cambiar de perfil (presente en todas sus pantallas).
+export function KidAvatar() {
+  const { trip, logout } = useApp();
+  const nav = useNavigate();
+  const [open, setOpen] = useState(false);
+  const nombre = trip?.trip?.jugador_nombre || 'Iago';
+
+  return (
+    <>
+      <button className="avatar" onClick={() => setOpen(true)} aria-label="Menú de perfil">🧒</button>
+      {open && (
+        <div className="overlay" onClick={() => setOpen(false)}>
+          <div className="sheet" onClick={(e) => e.stopPropagation()}>
+            <h3>Estás jugando como {nombre}</h3>
+            <div style={{ fontSize: 14, color: 'var(--marron-mid)', marginBottom: 16 }}>
+              ¿Quieres cambiar de perfil? Papá o mamá entran con su clave.
+            </div>
+            <button className="btn sm" onClick={async () => { await logout(); nav('/login', { replace: true }); }}>Cambiar de perfil</button>
+            <button className="btn ghost" style={{ marginTop: 8 }} onClick={() => setOpen(false)}>Seguir jugando</button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

@@ -1,12 +1,10 @@
-import { useNavigate } from 'react-router-dom';
 import { useApp } from '../lib/store';
-import { Coins, KidNav, Loading } from '../ui';
+import { Coins, KidNav, KidAvatar, Loading } from '../ui';
 
 const COLORES = ['#3fb8a5', '#f0a03c', '#7d6cff', '#e2543f'];
 
 export default function Premios() {
   const { trip } = useApp();
-  const nav = useNavigate();
   if (!trip) return <Loading />;
   const saldo = trip.saldo.saldo;
 
@@ -15,7 +13,7 @@ export default function Premios() {
       <div className="screen">
         <div className="glow" />
         <div className="khead">
-          <button className="avatar" onClick={() => nav('/')}>🧒</button>
+          <KidAvatar />
           <div className="hi"><div className="n">Tus premios</div><div className="t">Gana doblones y canjéalos</div></div>
           <Coins n={saldo} />
         </div>

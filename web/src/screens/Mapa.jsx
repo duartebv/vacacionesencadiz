@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../lib/store';
-import { Coins, KidNav, Loading } from '../ui';
+import { Coins, KidNav, KidAvatar, Loading } from '../ui';
 import { pickCurrentDay, dowOf } from '../lib/util';
 
 export default function Mapa() {
@@ -36,7 +36,7 @@ export default function Mapa() {
       <div className="screen">
         <div className="glow" />
         <div className="khead">
-          <button className="avatar" onClick={() => nav('/premios')}>🧒</button>
+          <KidAvatar />
           <div className="hi"><div className="n">¡Hola, {trip.trip.jugador_nombre}!</div><div className="t">{trip.trip.jugador_titulo}</div></div>
           <Coins n={trip.saldo.saldo} />
         </div>
