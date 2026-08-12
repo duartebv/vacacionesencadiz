@@ -1,0 +1,144 @@
+{
+  "_lee_me": "Datos de 'Cazadores del Tesoro en Cádiz'. Los padres pueden editar cualquier campo: título, descripción, doblones, pista, lugar, momento, icono o estado. Cada día tiene 5 actividades que suman 100 doblones. 'estado' es en tiempo real: 'disponible' | 'hecho' | 'cerrado'. Por defecto, la 1ª actividad del día 1 está 'disponible' y el resto 'cerrado'.",
+  "version": 1,
+  "jugador": { "nombre": "Iago", "titulo": "Capitán de la Bahía" },
+  "aprobadores": ["Papá", "Mamá"],
+  "premios": [
+    { "id": "desayuno", "icono": "🥐", "nombre": "Desayuno a tu gusto", "coste": 100, "nota": "Tú eliges qué desayunar" },
+    { "id": "helado", "icono": "🍦", "nombre": "Helado en La Caleta", "coste": 200, "nota": "Hay que comprarlo" },
+    { "id": "regalo", "icono": "🎁", "nombre": "Regalo sorpresa", "coste": 400, "nota": "Menos de 10 €" },
+    { "id": "plan-dia", "icono": "🏰", "nombre": "Elegir el plan del día", "coste": 600, "nota": "Mandas tú un día entero" }
+  ],
+  "insignias": [
+    { "id": "explorador-cielo", "icono": "✈️", "nombre": "Explorador del Cielo", "dia": "2026-08-19" },
+    { "id": "delfin-piscina", "icono": "🐬", "nombre": "Delfín de la Piscina", "dia": "2026-08-20" },
+    { "id": "guardian-pueblo-blanco", "icono": "🏰", "nombre": "Guardián del Pueblo Blanco", "dia": "2026-08-21" },
+    { "id": "trotamundos", "icono": "🗺️", "nombre": "Trotamundos de la Comarca", "dia": "2026-08-22" },
+    { "id": "vigia-bahia", "icono": "🔭", "nombre": "Vigía de la Bahía", "dia": "2026-08-23" },
+    { "id": "corsario-bahia", "icono": "🏴‍☠️", "nombre": "Corsario de la Bahía", "dia": "2026-08-24" },
+    { "id": "lobo-levante", "icono": "🐒", "nombre": "Lobo del Levante", "dia": "2026-08-25" },
+    { "id": "jinete-jerez", "icono": "🐎", "nombre": "Jinete de Jerez", "dia": "2026-08-26" }
+  ],
+  "dias": [
+    {
+      "fecha": "2026-08-19",
+      "diaSemana": "Miércoles",
+      "numero": 1,
+      "titulo": "El gran viaje",
+      "subtitulo": "De San Ciprián a Jerez",
+      "insignia": "explorador-cielo",
+      "actividades": [
+        { "orden": 1, "icono": "✈️", "titulo": "Foto desde las nubes", "descripcion": "Desde tu asiento del avión, haz una foto de las nubes o del mar allá abajo.", "doblones": 25, "tipo": "foto", "pista": "Pide el asiento de la ventanilla.", "lugar": "En el avión", "momento": "Por la mañana", "estado": "disponible" },
+        { "orden": 2, "icono": "🧭", "titulo": "¡Tierra a la vista!", "descripcion": "Al aterrizar en Jerez, grita '¡Tierra a la vista!' y busca la primera palmera.", "doblones": 15, "tipo": "buscar", "pista": "Las palmeras son altas y tienen hojas como abanicos.", "lugar": "Aeropuerto de Jerez", "momento": "Al aterrizar", "estado": "cerrado" },
+        { "orden": 3, "icono": "🚗", "titulo": "Vigía de carretera", "descripcion": "En el coche hasta el hotel, cuenta 5 molinos o castillos por la ventanilla.", "doblones": 15, "tipo": "contar", "pista": "Mira a lo lejos, en lo alto de las colinas.", "lugar": "De camino al hotel", "momento": "Por la tarde", "estado": "cerrado" },
+        { "orden": 4, "icono": "🏨", "titulo": "Capitán del check-in", "descripcion": "Ayuda a llevar tu mochila y descubre el número de vuestra habitación.", "doblones": 15, "tipo": "mision", "pista": "El número está en la llave o en la puerta.", "lugar": "El hotel", "momento": "Al llegar", "estado": "cerrado" },
+        { "orden": 5, "icono": "🥘", "titulo": "Cena de bienvenida", "descripcion": "Prueba un plato del sur que no hayas probado nunca.", "doblones": 30, "tipo": "probar", "pista": "Pregunta al camarero qué es lo más típico.", "lugar": "Restaurante del hotel", "momento": "Por la noche", "estado": "cerrado" }
+      ]
+    },
+    {
+      "fecha": "2026-08-20",
+      "diaSemana": "Jueves",
+      "numero": 2,
+      "titulo": "Piscina y pueblo",
+      "subtitulo": "Baño, comida fuera y vuelta al hotel",
+      "insignia": "delfin-piscina",
+      "actividades": [
+        { "orden": 1, "icono": "🏊", "titulo": "Delfín valiente", "descripcion": "Métete en la piscina y aguanta la respiración 3 segundos bajo el agua.", "doblones": 25, "tipo": "valentia", "pista": "Cuenta 1-2-3 con papá o mamá antes de sumergirte.", "lugar": "Piscina del hotel", "momento": "Por la mañana", "estado": "cerrado" },
+        { "orden": 2, "icono": "📸", "titulo": "Foto de salto", "descripcion": "Haz (o pide) una foto saltando o chapoteando en la piscina.", "doblones": 15, "tipo": "foto", "pista": "Salta cuando cuenten hasta tres.", "lugar": "Piscina del hotel", "momento": "Por la mañana", "estado": "cerrado" },
+        { "orden": 3, "icono": "🏘️", "titulo": "Explorador de pueblos", "descripcion": "En el pueblo donde comáis, encuentra una puerta bonita y hazle una foto.", "doblones": 20, "tipo": "foto", "pista": "Fíjate en los colores y en las macetas.", "lugar": "Pueblo de los alrededores", "momento": "A mediodía", "estado": "cerrado" },
+        { "orden": 4, "icono": "🍦", "titulo": "Cazador de sabores", "descripcion": "Prueba un helado o un dulce típico que no conozcas.", "doblones": 15, "tipo": "probar", "pista": "Elige un sabor que nunca hayas probado.", "lugar": "Pueblo de los alrededores", "momento": "Después de comer", "estado": "cerrado" },
+        { "orden": 5, "icono": "🐱", "titulo": "Contador de gatos", "descripcion": "Cuenta cuántos gatos y perros ves paseando por el pueblo.", "doblones": 25, "tipo": "contar", "pista": "Los gatos se esconden a la sombra en verano.", "lugar": "Pueblo de los alrededores", "momento": "Por la tarde", "estado": "cerrado" }
+      ]
+    },
+    {
+      "fecha": "2026-08-21",
+      "diaSemana": "Viernes",
+      "numero": 3,
+      "titulo": "Piscina y pueblo blanco",
+      "subtitulo": "Otro día de baño y descubrir un pueblo nuevo",
+      "insignia": "guardian-pueblo-blanco",
+      "actividades": [
+        { "orden": 1, "icono": "🤿", "titulo": "Récord de buceo", "descripcion": "Supera tu marca de ayer aguantando bajo el agua.", "doblones": 25, "tipo": "valentia", "pista": "Respira hondo antes de bajar.", "lugar": "Piscina del hotel", "momento": "Por la mañana", "estado": "cerrado" },
+        { "orden": 2, "icono": "⛪", "titulo": "Descubre el pueblo blanco", "descripcion": "Busca una iglesia o una torre y averigua cómo se llama el pueblo.", "doblones": 20, "tipo": "buscar", "pista": "El nombre suele estar a la entrada del pueblo.", "lugar": "Pueblo de los alrededores", "momento": "A mediodía", "estado": "cerrado" },
+        { "orden": 3, "icono": "🍤", "titulo": "Plato misterioso", "descripcion": "Prueba una tapa que elijan papá o mamá por sorpresa.", "doblones": 20, "tipo": "probar", "pista": "No preguntes qué es hasta después de probarla.", "lugar": "Bar del pueblo", "momento": "Al comer", "estado": "cerrado" },
+        { "orden": 4, "icono": "👨‍👩‍👦", "titulo": "Foto de la tripulación", "descripcion": "Consigue una foto de toda la familia junta.", "doblones": 15, "tipo": "foto", "pista": "Pide a alguien que os la haga.", "lugar": "Pueblo de los alrededores", "momento": "Por la tarde", "estado": "cerrado" },
+        { "orden": 5, "icono": "🦎", "titulo": "Naturalista del sur", "descripcion": "Encuentra un animalito del sur: una lagartija, un caracol o una mariposa.", "doblones": 20, "tipo": "buscar", "pista": "Las lagartijas toman el sol en las paredes.", "lugar": "Pueblo o jardín del hotel", "momento": "Por la tarde", "estado": "cerrado" }
+      ]
+    },
+    {
+      "fecha": "2026-08-22",
+      "diaSemana": "Sábado",
+      "numero": 4,
+      "titulo": "Trotamundos de la comarca",
+      "subtitulo": "Piscina y más pueblos por conocer",
+      "insignia": "trotamundos",
+      "actividades": [
+        { "orden": 1, "icono": "🏊", "titulo": "Rey de la piscina", "descripcion": "Cruza la piscina de un lado a otro, tú solo o con manguitos.", "doblones": 25, "tipo": "fisico", "pista": "Mueve los brazos y las piernas sin parar.", "lugar": "Piscina del hotel", "momento": "Por la mañana", "estado": "cerrado" },
+        { "orden": 2, "icono": "🗺️", "titulo": "Mapa del explorador", "descripcion": "Dibuja un mapa pequeño del pueblo que visitéis hoy.", "doblones": 20, "tipo": "dibujar", "pista": "Marca la plaza, la iglesia y dónde comisteis.", "lugar": "Pueblo de los alrededores", "momento": "A mediodía", "estado": "cerrado" },
+        { "orden": 3, "icono": "🐚", "titulo": "Cazador de recuerdos", "descripcion": "Elige una postal o una piedra bonita para tu cofre de recuerdos.", "doblones": 15, "tipo": "buscar", "pista": "Que quepa en tu bolsillo.", "lugar": "Pueblo de los alrededores", "momento": "Por la tarde", "estado": "cerrado" },
+        { "orden": 4, "icono": "🍅", "titulo": "Sabor del sur", "descripcion": "Prueba una fruta o verdura típica de la zona.", "doblones": 15, "tipo": "probar", "pista": "En verano hay melón, tomate y aguacate.", "lugar": "Pueblo o mercado", "momento": "Al comer", "estado": "cerrado" },
+        { "orden": 5, "icono": "🌅", "titulo": "Foto del atardecer", "descripcion": "Haz una foto del cielo cuando el sol se esté poniendo.", "doblones": 25, "tipo": "foto", "pista": "El mejor momento es justo antes de que desaparezca el sol.", "lugar": "Hotel o pueblo", "momento": "Al anochecer", "estado": "cerrado" }
+      ]
+    },
+    {
+      "fecha": "2026-08-23",
+      "diaSemana": "Domingo",
+      "numero": 5,
+      "titulo": "Rumbo a Cádiz",
+      "subtitulo": "Último baño y viaje a la ciudad del mar",
+      "insignia": "vigia-bahia",
+      "actividades": [
+        { "orden": 1, "icono": "🏊", "titulo": "Último chapuzón", "descripcion": "Despídete de la piscina con un baño de campeón.", "doblones": 15, "tipo": "fisico", "pista": "Disfrútalo, ¡es el último aquí!", "lugar": "Piscina del hotel", "momento": "Por la mañana", "estado": "cerrado" },
+        { "orden": 2, "icono": "🧳", "titulo": "Marinero ordenado", "descripcion": "Ayuda a recoger y comprueba que no os dejáis nada en la habitación.", "doblones": 15, "tipo": "mision", "pista": "Mira debajo de la cama y en el baño.", "lugar": "El hotel", "momento": "Antes de salir", "estado": "cerrado" },
+        { "orden": 3, "icono": "🌉", "titulo": "¡Cádiz a la vista!", "descripcion": "Cuando veas el mar y la ciudad al cruzar hacia Cádiz, haz una foto.", "doblones": 20, "tipo": "foto", "pista": "Se ve genial desde el puente al entrar.", "lugar": "Entrada a Cádiz", "momento": "Por la tarde", "estado": "cerrado" },
+        { "orden": 4, "icono": "🌊", "titulo": "Pisa el Atlántico", "descripcion": "Toca el agua del mar en Cádiz por primera vez.", "doblones": 20, "tipo": "valentia", "pista": "¡Cuidado con las olas!", "lugar": "Playa de Cádiz", "momento": "Por la tarde", "estado": "cerrado" },
+        { "orden": 5, "icono": "🔭", "titulo": "Primer paseo gaditano", "descripcion": "En el primer paseo por Cádiz, encuentra una de sus torres miradores.", "doblones": 30, "tipo": "buscar", "pista": "Cádiz tiene muchas torres en lo alto de las casas antiguas.", "lugar": "Casco antiguo de Cádiz", "momento": "Al atardecer", "estado": "cerrado" }
+      ]
+    },
+    {
+      "fecha": "2026-08-24",
+      "diaSemana": "Lunes",
+      "numero": 6,
+      "titulo": "Cádiz capital",
+      "subtitulo": "Un día entero de tesoros en la ciudad",
+      "insignia": "corsario-bahia",
+      "actividades": [
+        { "orden": 1, "icono": "🗼", "titulo": "Torre Tavira", "descripcion": "Sube a la torre más famosa y mira Cádiz entera desde arriba.", "doblones": 25, "tipo": "mision", "pista": "Dentro hay una cámara mágica que enseña la ciudad.", "lugar": "Torre Tavira", "momento": "Por la mañana", "estado": "cerrado" },
+        { "orden": 2, "icono": "📸", "titulo": "Foto a la cúpula de la Catedral", "descripcion": "La cúpula es amarilla y brilla con el sol. Haz una foto en la que se vea entera.", "doblones": 20, "tipo": "foto", "pista": "Mira hacia arriba cuando salgas del callejón de la izquierda.", "lugar": "Plaza de la Catedral", "momento": "A mediodía", "estado": "cerrado" },
+        { "orden": 3, "icono": "🐚", "titulo": "Busca 3 conchas en La Caleta", "descripcion": "En la playa de La Caleta, encuentra 3 conchas para tu cofre.", "doblones": 15, "tipo": "buscar", "pista": "Busca cerca de la orilla, donde rompen las olas.", "lugar": "Playa de La Caleta", "momento": "Por la tarde", "estado": "cerrado" },
+        { "orden": 4, "icono": "🍤", "titulo": "Prueba las tortillitas de camarones", "descripcion": "Prueba la comida más típica de Cádiz: las tortillitas de camarones.", "doblones": 30, "tipo": "probar", "pista": "Están crujientes y saben a mar.", "lugar": "Un bar de Cádiz", "momento": "Al comer", "estado": "cerrado" },
+        { "orden": 5, "icono": "🐈", "titulo": "Cuenta los gatos del Parque Genovés", "descripcion": "Pasea por el parque y cuenta cuántos gatos ves.", "doblones": 10, "tipo": "contar", "pista": "Viven entre las plantas y las fuentes.", "lugar": "Parque Genovés", "momento": "Por la tarde", "estado": "cerrado" }
+      ]
+    },
+    {
+      "fecha": "2026-08-25",
+      "diaSemana": "Martes",
+      "numero": 7,
+      "titulo": "Gibraltar y el Levante",
+      "subtitulo": "Los monos, Tarifa y Vejer de la Frontera",
+      "insignia": "lobo-levante",
+      "actividades": [
+        { "orden": 1, "icono": "🐒", "titulo": "Los monos de Gibraltar", "descripcion": "Encuentra un mono en el Peñón y hazle una foto desde lejos (¡no le des comida!).", "doblones": 30, "tipo": "foto", "pista": "Están en lo alto del Peñón; guarda bien tu merienda.", "lugar": "Peñón de Gibraltar", "momento": "Por la mañana", "estado": "cerrado" },
+        { "orden": 2, "icono": "🪨", "titulo": "Dos mares, un lugar", "descripcion": "En Tarifa, busca el punto donde se juntan el Atlántico y el Mediterráneo.", "doblones": 20, "tipo": "buscar", "pista": "Es la punta más al sur; hay un cartel que lo explica.", "lugar": "Tarifa", "momento": "A mediodía", "estado": "cerrado" },
+        { "orden": 3, "icono": "🌬️", "titulo": "Cazador de viento", "descripcion": "En Tarifa hace mucho viento: haz una foto con el pelo revuelto.", "doblones": 15, "tipo": "foto", "pista": "Tarifa es la ciudad más ventosa de España.", "lugar": "Tarifa", "momento": "Por la tarde", "estado": "cerrado" },
+        { "orden": 4, "icono": "🏰", "titulo": "Vejer, pueblo blanco", "descripcion": "Piérdete por una calle blanca de Vejer y encuentra un arco o una flor bonita.", "doblones": 20, "tipo": "buscar", "pista": "Las calles son estrechas y todas las casas son blancas.", "lugar": "Vejer de la Frontera", "momento": "Por la tarde", "estado": "cerrado" },
+        { "orden": 5, "icono": "🌍", "titulo": "Mira hacia África", "descripcion": "Desde la costa se ve África al otro lado del mar. ¡Búscala en el horizonte!", "doblones": 15, "tipo": "buscar", "pista": "En un día claro se ven las montañas de Marruecos.", "lugar": "Tarifa", "momento": "Al atardecer", "estado": "cerrado" }
+      ]
+    },
+    {
+      "fecha": "2026-08-26",
+      "diaSemana": "Miércoles",
+      "numero": 8,
+      "titulo": "Adiós en Jerez",
+      "subtitulo": "Última mañana antes de volver a casa",
+      "insignia": "jinete-jerez",
+      "actividades": [
+        { "orden": 1, "icono": "🐎", "titulo": "Caballos de Jerez", "descripcion": "Jerez es famoso por sus caballos: encuentra uno (de verdad, en una estatua o en un cartel).", "doblones": 25, "tipo": "buscar", "pista": "Hay una escuela de caballos muy famosa.", "lugar": "Jerez de la Frontera", "momento": "Por la mañana", "estado": "cerrado" },
+        { "orden": 2, "icono": "🥐", "titulo": "Desayuno de campeón", "descripcion": "Desayuna fuerte para el viaje: prueba un pan con aceite andaluz.", "doblones": 15, "tipo": "probar", "pista": "Se llama 'mollete' con aceite de oliva.", "lugar": "Hotel o cafetería de Jerez", "momento": "Al desayunar", "estado": "cerrado" },
+        { "orden": 3, "icono": "🍇", "titulo": "Tierra del vino", "descripcion": "Jerez huele a bodegas: encuentra un barril o el cartel de una bodega.", "doblones": 15, "tipo": "buscar", "pista": "Los barriles son grandes y de madera.", "lugar": "Jerez de la Frontera", "momento": "Por la mañana", "estado": "cerrado" },
+        { "orden": 4, "icono": "🚗", "titulo": "Devuelve el barco", "descripcion": "Ayuda a dejar el coche de alquiler recogido y sin olvidar nada dentro.", "doblones": 15, "tipo": "mision", "pista": "Mira en el maletero y debajo de los asientos.", "lugar": "Aeropuerto de Jerez", "momento": "A mediodía", "estado": "cerrado" },
+        { "orden": 5, "icono": "📔", "titulo": "Diario del capitán", "descripcion": "En el avión de vuelta, cuenta a papá y mamá cuál ha sido tu reto favorito de toda la aventura.", "doblones": 30, "tipo": "mision", "pista": "Piensa en todo lo que has hecho estos 8 días.", "lugar": "En el avión", "momento": "Por la tarde", "estado": "cerrado" }
+      ]
+    }
+  ]
+}

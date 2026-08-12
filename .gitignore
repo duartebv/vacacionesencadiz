@@ -1,0 +1,19 @@
+# dependencias
+node_modules/
+
+# base de datos y datos en tiempo real (no se versionan)
+api/data.db
+api/data.db-*
+api/uploads/*
+!api/uploads/.gitkeep
+
+# builds
+web/dist/
+
+# entorno
+.env
+*.local
+
+# sistema
+.DS_Store
+*.log
