@@ -4,6 +4,13 @@ import { useApp } from '../lib/store';
 import { Coins, KidNav, KidAvatar, Loading } from '../ui';
 import { pickCurrentDay, dowOf } from '../lib/util';
 
+// Geometría del camino serpenteante (espacio lógico fijo de 335 de ancho).
+const BOX = 335;
+const TILE = 62;
+const INSET = 8;
+const START_Y = 44;
+const GAP = 106;
+
 export default function Mapa() {
   const { trip } = useApp();
   const nav = useNavigate();
@@ -17,19 +24,35 @@ export default function Mapa() {
 
   if (!trip || !dia) return <Loading />;
 
-  const hechos = dia.actividades.filter((a) => a.estado === 'hecho').length;
-  const total = dia.actividades.length;
+  const acts = dia.actividades;
+  const hechos = acts.filter((a) => a.estado === 'hecho').length;
+  const total = acts.length;
   const pct = Math.round((hechos / total) * 100);
-  const badge = trip.badges.find((b) => b.dia_fecha === dia.fecha);
-  let primeraDisp = dia.actividades.find((a) => a.estado === 'disponible')?.id;
+  const completo = dia.completado;
+  const primeraDisp = acts.find((a) => a.estado === 'disponible')?.id;
 
-  const tileClass = (a) => a.estado === 'hecho' ? 'done' : a.estado === 'pendiente' ? 'pend'
+  const estadoDe = (a) => a.estado === 'hecho' ? 'done' : a.estado === 'pendiente' ? 'pend'
     : (a.id === primeraDisp ? 'now' : 'wait');
   const statusText = (a) => a.estado === 'hecho' ? `✓ Hecho · ${a.doblones} 🪙`
     : a.estado === 'pendiente' ? `Esperando · ${a.doblones} 🪙`
     : (a.id === primeraDisp ? `¡Te toca! · ${a.doblones} 🪙` : `Por hacer · ${a.doblones} 🪙`);
-  const statusCls = (a) => a.estado === 'hecho' ? 'done' : a.estado === 'pendiente' ? 'pend'
-    : (a.id === primeraDisp ? 'now' : 'wait');
+
+  // Puntos del camino: paradas alternando izquierda/derecha + cofre final.
+  const stops = acts.map((a, i) => {
+    const left = i % 2 === 0;
+    const cx = left ? INSET + TILE / 2 : BOX - INSET - TILE / 2;
+    const cy = START_Y + i * GAP;
+    return { a, i, left, cx, cy };
+  });
+  const goalCy = START_Y + stops.length * GAP;
+  const nodes = [...stops.map((s) => ({ cx: s.cx, cy: s.cy })), { cx: BOX / 2, cy: goalCy }];
+  const H = goalCy + 58;
+
+  let d = `M ${nodes[0].cx} ${nodes[0].cy}`;
+  for (let i = 1; i < nodes.length; i++) {
+    const p0 = nodes[i - 1], p1 = nodes[i], my = (p0.cy + p1.cy) / 2;
+    d += ` C ${p0.cx} ${my}, ${p1.cx} ${my}, ${p1.cx} ${p1.cy}`;
+  }
 
   return (
     <div className="app">
@@ -42,10 +65,10 @@ export default function Mapa() {
         </div>
 
         <div className="strip">
-          {trip.days.map((d) => (
-            <button key={d.fecha} className={`day ${d.fecha === dia.fecha ? 'on' : ''} ${d.completado ? 'done' : ''}`} onClick={() => setFecha(d.fecha)}>
-              <div className="dow">{dowOf(d.fecha)}</div>
-              <div className="dn">{d.fecha.slice(8)}</div>
+          {trip.days.map((day) => (
+            <button key={day.fecha} className={`day ${day.fecha === dia.fecha ? 'on' : ''} ${day.completado ? 'done' : ''}`} onClick={() => setFecha(day.fecha)}>
+              <div className="dow">{dowOf(day.fecha)}</div>
+              <div className="dn">{day.fecha.slice(8)}</div>
             </button>
           ))}
         </div>
@@ -55,25 +78,35 @@ export default function Mapa() {
           <div className={`bar ${pct === 100 ? 'teal' : ''}`}><i style={{ width: `${pct}%` }} /></div>
         </div>
 
-        <div className={`badge-line ${badge?.conseguida ? 'got' : ''}`}>
-          <span className="bi">{dia.insignia_icono || '🏅'}</span>
-          <span className="bt">
-            {badge?.conseguida
-              ? <>¡Insignia conseguida!<br /><b>{dia.insignia_nombre}</b></>
-              : <>Completa los 5 y ganas la insignia<br /><b>{dia.insignia_nombre}</b></>}
-          </span>
-        </div>
+        <div className="map-serp" style={{ height: H }}>
+          <svg className="serp-svg" viewBox={`0 0 ${BOX} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+            <path className="serp-path" d={d} />
+          </svg>
 
-        <div className="acts">
-          {dia.actividades.map((a, i) => (
-            <button key={a.id} className={`act ${i % 2 ? 'right' : ''}`} onClick={() => nav(`/reto/${a.id}`)}>
-              <span className={`tile ${tileClass(a)}`}>{a.icono}</span>
-              <span className="card">
-                <span className="ct">{a.titulo}</span>
-                <span className={`cs ${statusCls(a)}`}>{statusText(a)}</span>
-              </span>
-            </button>
-          ))}
+          {stops.map((s) => {
+            const st = estadoDe(s.a);
+            return (
+              <button
+                key={s.a.id}
+                className={`stop ${s.left ? 'l' : 'r'}`}
+                style={{ top: s.cy, [s.left ? 'left' : 'right']: INSET }}
+                onClick={() => nav(`/reto/${s.a.id}`)}
+              >
+                <span className={`stile ${st}`}>{s.a.icono}</span>
+                <span className="scard">
+                  <span className="sct">{s.a.titulo}</span>
+                  <span className={`scs ${st}`}>{statusText(s.a)}</span>
+                </span>
+              </button>
+            );
+          })}
+
+          <div className="serp-goal" style={{ top: goalCy }}>
+            <span className={`goal-tile ${completo ? 'done' : ''}`}>{completo ? (dia.insignia_icono || '🏅') : '🎁'}</span>
+            <span className="goal-label">
+              {completo ? <>¡Insignia <b>{dia.insignia_nombre}</b>!</> : <>Cofre del día<br /><b>{dia.insignia_nombre}</b></>}
+            </span>
+          </div>
         </div>
       </div>
       <KidNav />
