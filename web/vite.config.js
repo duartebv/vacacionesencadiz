@@ -6,6 +6,10 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
+      // Sin caché offline: los redeploys se ven al instante y nunca hay pantalla
+      // en blanco por caché vieja. Este SW "autodestructivo" además elimina
+      // cualquier service worker anterior en los dispositivos que ya lo tuvieran.
+      selfDestroying: true,
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
