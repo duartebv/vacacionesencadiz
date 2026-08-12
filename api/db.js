@@ -88,7 +88,8 @@ export function migrate() {
     CREATE TABLE IF NOT EXISTS settings (
       trip_id                 INTEGER PRIMARY KEY REFERENCES trips(id) ON DELETE CASCADE,
       pin_hash                TEXT NOT NULL,
-      premios_restan_doblones INTEGER NOT NULL DEFAULT 1
+      premios_restan_doblones INTEGER NOT NULL DEFAULT 1,
+      entrada_suma_activa     INTEGER NOT NULL DEFAULT 1
     );
 
     CREATE INDEX IF NOT EXISTS idx_days_trip       ON days(trip_id);
@@ -96,6 +97,12 @@ export function migrate() {
     CREATE INDEX IF NOT EXISTS idx_subs_activity   ON submissions(activity_id);
     CREATE INDEX IF NOT EXISTS idx_subs_estado     ON submissions(estado);
   `);
+
+  // Migraciones para bases de datos ya creadas (añadir columnas nuevas sin perder datos)
+  const cols = db.prepare('PRAGMA table_info(settings)').all().map((c) => c.name);
+  if (!cols.includes('entrada_suma_activa')) {
+    db.exec('ALTER TABLE settings ADD COLUMN entrada_suma_activa INTEGER NOT NULL DEFAULT 1');
+  }
 }
 
 // ---------------------------------------------------------------- PIN
@@ -177,6 +184,7 @@ export function getFullState(tripId) {
     },
     ajustes: {
       premios_restan_doblones: settings ? !!settings.premios_restan_doblones : true,
+      entrada_suma_activa: settings ? !!settings.entrada_suma_activa : true,
     },
     saldo,
     days,

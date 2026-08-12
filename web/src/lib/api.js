@@ -13,6 +13,7 @@ export const api = {
   logout: () => req('/api/auth/logout', { method: 'POST' }),
 
   trip: () => req('/api/trip/active'),
+  config: () => req('/api/config'),
 
   submit: (id, formData) => req(`/api/activities/${id}/submit`, { method: 'POST', body: formData }),
   submissions: (estado = 'pendiente') => req(`/api/submissions?estado=${estado}`),

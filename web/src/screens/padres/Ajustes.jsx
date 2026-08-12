@@ -10,10 +10,12 @@ export default function Ajustes() {
   const [pin1, setPin1] = useState('');
   const [pin2, setPin2] = useState('');
   const [restan, setRestan] = useState(null);
+  const [suma, setSuma] = useState(null);
   const [confirmWipe, setConfirmWipe] = useState(false);
 
   if (!trip) return <Loading />;
   const restanActual = restan ?? trip.ajustes?.premios_restan_doblones ?? true;
+  const sumaActual = suma ?? trip.ajustes?.entrada_suma_activa ?? true;
 
   async function guardarPin() {
     if (!/^\d{4,8}$/.test(pin1)) return showToast('El PIN debe tener de 4 a 8 dígitos', 'err');
@@ -27,6 +29,13 @@ export default function Ajustes() {
     setRestan(nuevo);
     try { await api.settings({ premios_restan_doblones: nuevo }); await refresh(); showToast('Ajuste guardado'); }
     catch (e) { showToast(e.message, 'err'); setRestan(!nuevo); }
+  }
+
+  async function toggleSuma() {
+    const nuevo = !sumaActual;
+    setSuma(nuevo);
+    try { await api.settings({ entrada_suma_activa: nuevo }); await refresh(); showToast('Ajuste guardado'); }
+    catch (e) { showToast(e.message, 'err'); setSuma(!nuevo); }
   }
 
   async function vaciarFotos() {
@@ -44,6 +53,12 @@ export default function Ajustes() {
           <div className="field"><label>Nuevo PIN (4 a 8 dígitos)</label><input className="input" type="password" inputMode="numeric" value={pin1} onChange={(e) => setPin1(e.target.value.replace(/\D/g, ''))} /></div>
           <div className="field"><label>Repite el PIN</label><input className="input" type="password" inputMode="numeric" value={pin2} onChange={(e) => setPin2(e.target.value.replace(/\D/g, ''))} /></div>
           <button className="btn sm teal" onClick={guardarPin}>Guardar PIN</button>
+        </div>
+
+        <div className="plabel">ENTRADA DE IAGO</div>
+        <div className="toggle">
+          <div><div style={{ fontWeight: 800, color: '#2f2419' }}>Suma para entrar</div><div style={{ fontSize: 12, color: '#7d7263' }}>Iago resuelve una suma sencilla al entrar. Quítalo si le supone una barrera.</div></div>
+          <button className={`switch ${sumaActual ? 'on' : ''}`} onClick={toggleSuma} aria-label="Suma para entrar" />
         </div>
 
         <div className="plabel">PREMIOS</div>

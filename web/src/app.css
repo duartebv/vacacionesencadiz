@@ -17,7 +17,7 @@ body{margin:0;font-family:var(--body);background:#241a10;color:var(--marron);
   background:var(--arena)}
 .app.dark{background:#2a2118}
 .app.panel{background:var(--panel-bg)}
-.screen{min-height:100vh;min-height:100dvh;position:relative;padding-bottom:96px}
+.screen{min-height:100vh;min-height:100dvh;position:relative;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 116px)}
 .screen.nostrong{padding-bottom:0}
 .glow{position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(circle at 20% 12%,rgba(255,255,255,.55),transparent 45%),

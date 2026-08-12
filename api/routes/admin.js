@@ -97,6 +97,10 @@ export default async function adminRoutes(app) {
       db.prepare('UPDATE settings SET premios_restan_doblones = ? WHERE trip_id = ?')
         .run(b.premios_restan_doblones ? 1 : 0, trip.id);
     }
+    if (b.entrada_suma_activa != null) {
+      db.prepare('UPDATE settings SET entrada_suma_activa = ? WHERE trip_id = ?')
+        .run(b.entrada_suma_activa ? 1 : 0, trip.id);
+    }
     return { ok: true };
   });
 
