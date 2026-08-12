@@ -1,8 +1,40 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../lib/store';
 import { api } from '../../lib/api';
 import { ParentNav, Loading } from '../../ui';
+
+function AvatarRow({ rol, nombre, emoji }) {
+  const { trip, refresh, showToast } = useApp();
+  const ref = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const foto = trip.avatares?.[rol];
+
+  async function pick(e) {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    setBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append('foto', f);
+      await api.uploadAvatar(rol, fd);
+      await refresh();
+      showToast('Foto actualizada');
+    } catch (err) { showToast(err.message, 'err'); }
+    finally { setBusy(false); e.target.value = ''; }
+  }
+
+  return (
+    <div className="pcard" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+      <div style={{ width: 56, height: 56, borderRadius: 16, overflow: 'hidden', background: 'var(--arena)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, flex: 'none' }}>
+        {foto ? <img src={foto} alt="" className="avatar-img" /> : emoji}
+      </div>
+      <div style={{ flex: 1 }}><div className="pn" style={{ fontSize: 16 }}>{nombre}</div><div className="pd">{foto ? 'Foto puesta' : 'Sin foto todavía'}</div></div>
+      <button className="pbtn ghost" style={{ flex: 'none', padding: '10px 14px' }} disabled={busy} onClick={() => ref.current?.click()}>{busy ? '…' : 'Cambiar'}</button>
+      <input ref={ref} type="file" accept="image/*" onChange={pick} hidden />
+    </div>
+  );
+}
 
 export default function Ajustes() {
   const { trip, refresh, logout, showToast } = useApp();
@@ -47,6 +79,11 @@ export default function Ajustes() {
     <div className="app panel">
       <div className="screen">
         <div className="phead"><div className="top"><div style={{ flex: 1 }}><div className="n">Ajustes</div><div className="s">{trip.trip.nombre}</div></div></div></div>
+
+        <div className="plabel">FOTOS DE PERFIL</div>
+        <AvatarRow rol="jugador" nombre={trip.trip.jugador_nombre} emoji="🧒" />
+        <AvatarRow rol="papa" nombre="Papá" emoji="👨" />
+        <AvatarRow rol="mama" nombre="Mamá" emoji="👩" />
 
         <div className="plabel">CAMBIAR EL PIN DE PADRES</div>
         <div className="pcard">

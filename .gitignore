@@ -6,6 +6,7 @@ api/data.db
 api/data.db-*
 api/uploads/*
 !api/uploads/.gitkeep
+api/backups/
 
 # builds
 web/dist/

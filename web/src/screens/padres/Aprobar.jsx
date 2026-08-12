@@ -45,7 +45,14 @@ export default function Aprobar() {
       <div className="screen">
         <div className="phead">
           <div className="top">
-            <div style={{ width: 44, height: 44, borderRadius: 15, background: 'var(--coral)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>{quien === 'Mamá' ? '👩' : '👨'}</div>
+            {(() => {
+              const foto = trip.avatares?.[quien === 'Mamá' ? 'mama' : 'papa'];
+              return (
+                <div style={{ width: 44, height: 44, borderRadius: 15, background: 'var(--coral)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22 }}>
+                  {foto ? <img src={foto} alt="" className="avatar-img" /> : (quien === 'Mamá' ? '👩' : '👨')}
+                </div>
+              );
+            })()}
             <div style={{ flex: 1 }}><div className="n">Panel de {quien}</div><div className="s">{hoy ? `Día ${hoy.numero} · ${hoy.titulo}` : 'Cazadores del Tesoro'}</div></div>
           </div>
           <div className="stats">

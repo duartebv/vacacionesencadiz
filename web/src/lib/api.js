@@ -30,4 +30,5 @@ export const api = {
 
   settings: (b) => req('/api/settings', { method: 'PUT', ...json(b) }),
   wipePhotos: () => req('/api/admin/wipe-photos', { method: 'POST' }),
+  uploadAvatar: (rol, formData) => req(`/api/avatar/${rol}`, { method: 'POST', body: formData }),
 };

@@ -12,10 +12,19 @@ export default function Login() {
   const [sum, setSum] = useState({ a: 0, b: 0 });
   const [answer, setAnswer] = useState('');
   const [jugador, setJugador] = useState('Iago');
+  const [avatares, setAvatares] = useState({});
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    api.config().then((c) => setAvatares(c.avatares || {})).catch(() => {});
+  }, []);
 
   if (role === 'kid') return <Navigate to="/" replace />;
   if (role === 'parent') return <Navigate to="/padres" replace />;
+
+  const pav = (url, emoji) => (url
+    ? <span className="pav" style={{ padding: 0, overflow: 'hidden' }}><img src={url} alt="" className="avatar-img" /></span>
+    : <span className="pav">{emoji}</span>);
 
   async function entrarKid() {
     await api.loginKid();
@@ -129,17 +138,17 @@ export default function Login() {
         </div>
         <div className="profiles">
           <button className="profile kid" onClick={pulsarIago} disabled={busy}>
-            <span className="pav">🧒</span>
+            {pav(avatares.jugador, '🧒')}
             <span style={{ flex: 1 }}><span className="pn">IAGO</span><br /><span className="ps">Capitán de la Bahía</span></span>
             <span className="arrow">›</span>
           </button>
           <button className="profile parent" onClick={() => { setQuien('Papá'); setStep('pin'); }}>
-            <span className="pav">👨</span>
+            {pav(avatares.papa, '👨')}
             <span style={{ flex: 1 }}><span className="pn">Papá</span><br /><span className="ps">Aprobar retos y premios</span></span>
             <span className="arrow">›</span>
           </button>
           <button className="profile parent" onClick={() => { setQuien('Mamá'); setStep('pin'); }}>
-            <span className="pav">👩</span>
+            {pav(avatares.mama, '👩')}
             <span style={{ flex: 1 }}><span className="pn">Mamá</span><br /><span className="ps">Aprobar retos y premios</span></span>
             <span className="arrow">›</span>
           </button>

@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useApp } from './lib/store';
-import { Loading, Toast } from './ui';
+import { Loading, Toast, Celebration } from './ui';
+import { initAudio } from './lib/celebrate';
 
 import Login from './screens/Login';
 import Mapa from './screens/Mapa';
@@ -24,6 +26,14 @@ function Guard({ need, children }) {
 
 export default function App() {
   const { role, loading } = useApp();
+
+  // Desbloquea el audio con el primer toque (política de navegadores móviles).
+  useEffect(() => {
+    const unlock = () => initAudio();
+    window.addEventListener('pointerdown', unlock, { once: true });
+    return () => window.removeEventListener('pointerdown', unlock);
+  }, []);
+
   if (loading) return <Loading />;
 
   return (
@@ -48,6 +58,7 @@ export default function App() {
         <Route path="*" element={<Navigate to={role === 'parent' ? '/padres' : role === 'kid' ? '/' : '/login'} replace />} />
       </Routes>
       <Toast />
+      <Celebration />
     </>
   );
 }

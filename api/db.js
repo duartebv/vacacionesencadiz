@@ -92,6 +92,13 @@ export function migrate() {
       entrada_suma_activa     INTEGER NOT NULL DEFAULT 1
     );
 
+    CREATE TABLE IF NOT EXISTS avatars (
+      trip_id  INTEGER NOT NULL REFERENCES trips(id) ON DELETE CASCADE,
+      rol      TEXT NOT NULL,
+      filename TEXT NOT NULL,
+      PRIMARY KEY (trip_id, rol)
+    );
+
     CREATE INDEX IF NOT EXISTS idx_days_trip       ON days(trip_id);
     CREATE INDEX IF NOT EXISTS idx_acts_day        ON activities(day_id);
     CREATE INDEX IF NOT EXISTS idx_subs_activity   ON submissions(activity_id);
@@ -127,6 +134,14 @@ export function getActiveTrip() {
 
 export function getSettings(tripId) {
   return db.prepare('SELECT * FROM settings WHERE trip_id = ?').get(tripId);
+}
+
+// Devuelve las URLs de las fotos de perfil por rol (o null si no hay).
+export function getAvatars(tripId) {
+  const rows = db.prepare('SELECT rol, filename FROM avatars WHERE trip_id = ?').all(tripId);
+  const out = { jugador: null, papa: null, mama: null };
+  for (const r of rows) out[r.rol] = `/api/avatars/${r.filename}`;
+  return out;
 }
 
 // Saldo = ganado (retos aprobados) - gastado (premios entregados, si restan)
@@ -186,6 +201,7 @@ export function getFullState(tripId) {
       premios_restan_doblones: settings ? !!settings.premios_restan_doblones : true,
       entrada_suma_activa: settings ? !!settings.entrada_suma_activa : true,
     },
+    avatares: getAvatars(tripId),
     saldo,
     days,
     rewards,

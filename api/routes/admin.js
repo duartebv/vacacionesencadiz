@@ -1,9 +1,13 @@
-// Panel de padres: editar retos, gestionar premios, ajustes, vaciar fotos.
+// Panel de padres: editar retos, gestionar premios, ajustes, fotos, avatares.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pipeline } from 'node:stream/promises';
+import { randomUUID } from 'node:crypto';
 import { db, getActiveTrip, getSaldo, getSettings, hashPin } from '../db.js';
 
 const CAMPOS_ACT = ['icono', 'titulo', 'descripcion', 'doblones', 'tipo', 'pista', 'lugar', 'momento', 'orden', 'requiere_foto'];
+const IMG_EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/heic': '.heic' };
+const ROLES = ['jugador', 'papa', 'mama'];
 
 export default async function adminRoutes(app) {
   // --- editar un reto --------------------------------------------------------
@@ -102,6 +106,37 @@ export default async function adminRoutes(app) {
         .run(b.entrada_suma_activa ? 1 : 0, trip.id);
     }
     return { ok: true };
+  });
+
+  // --- foto de perfil (avatar) de un rol ------------------------------------
+  app.post('/api/avatar/:rol', { onRequest: app.requireParent }, async (req, reply) => {
+    const rol = req.params.rol;
+    if (!ROLES.includes(rol)) return reply.code(400).send({ error: 'Rol no válido.' });
+    const trip = getActiveTrip();
+    if (!trip) return reply.code(404).send({ error: 'No hay viaje activo.' });
+    if (!req.isMultipart()) return reply.code(400).send({ error: 'Falta la foto.' });
+
+    let filename = null;
+    for await (const part of req.parts()) {
+      if (part.type === 'file' && part.filename) {
+        const ext = IMG_EXT[part.mimetype] || '.jpg';
+        const name = `${rol}-${randomUUID()}${ext}`;
+        await pipeline(part.file, fs.createWriteStream(path.join(app.AVATAR_DIR, name)));
+        if (part.file.truncated) {
+          fs.unlinkSync(path.join(app.AVATAR_DIR, name));
+          return reply.code(413).send({ error: 'La foto es demasiado grande (máx. 12 MB).' });
+        }
+        filename = name;
+      }
+    }
+    if (!filename) return reply.code(400).send({ error: 'Falta la foto.' });
+
+    const prev = db.prepare('SELECT filename FROM avatars WHERE trip_id = ? AND rol = ?').get(trip.id, rol);
+    if (prev) { try { fs.unlinkSync(path.join(app.AVATAR_DIR, prev.filename)); } catch { /* ya no existe */ } }
+    db.prepare(`INSERT INTO avatars (trip_id, rol, filename) VALUES (?, ?, ?)
+                ON CONFLICT(trip_id, rol) DO UPDATE SET filename = excluded.filename`).run(trip.id, rol, filename);
+
+    return { ok: true, rol, url: `/api/avatars/${filename}` };
   });
 
   // --- vaciar todas las fotos (fin de viaje) --------------------------------

@@ -1,5 +1,5 @@
 // Lectura del estado del juego (mapa, retos, premios, insignias, saldo).
-import { getActiveTrip, getFullState, getSettings } from '../db.js';
+import { getActiveTrip, getFullState, getSettings, getAvatars } from '../db.js';
 
 export default async function tripRoutes(app) {
   // Estado completo — lo consume tanto la app de Iago como el panel de padres.
@@ -17,6 +17,7 @@ export default async function tripRoutes(app) {
     return {
       jugador_nombre: trip.jugador_nombre,
       entrada_suma: settings ? !!settings.entrada_suma_activa : true,
+      avatares: getAvatars(trip.id),
     };
   });
 }

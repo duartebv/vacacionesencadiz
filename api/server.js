@@ -19,9 +19,11 @@ const PORT = Number(process.env.PORT || 3001);
 const HOST = process.env.HOST || '0.0.0.0';
 const COOKIE_SECRET = process.env.COOKIE_SECRET || 'cambia-esto-en-produccion-por-favor';
 const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, 'uploads');
+const AVATAR_DIR = path.join(UPLOAD_DIR, 'avatars');
 const WEB_DIST = path.join(__dirname, '..', 'web', 'dist');
 
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+fs.mkdirSync(AVATAR_DIR, { recursive: true });
 migrate();
 
 const app = Fastify({ logger: { level: process.env.LOG_LEVEL || 'info' }, bodyLimit: 1024 * 1024 });
@@ -51,14 +53,17 @@ app.decorate('requireAuth', async (req, reply) => {
   if (!req.role) return reply.code(401).send({ error: 'Inicia sesión.' });
 });
 
-// --- fotos (servidas solo con sesión iniciada) -------------------------------
+// --- fotos de retos (servidas solo con sesión iniciada) ----------------------
 await app.register(fastifyStatic, { root: UPLOAD_DIR, prefix: '/api/media/', decorateReply: true });
 app.addHook('onRequest', async (req, reply) => {
   if (req.url.startsWith('/api/media/') && !req.role) {
     return reply.code(401).send({ error: 'No autorizado.' });
   }
 });
+// --- fotos de perfil (públicas: se ven en la pantalla de elegir perfil) -------
+await app.register(fastifyStatic, { root: AVATAR_DIR, prefix: '/api/avatars/', decorateReply: false });
 app.decorate('UPLOAD_DIR', UPLOAD_DIR);
+app.decorate('AVATAR_DIR', AVATAR_DIR);
 
 // --- rutas de la API ---------------------------------------------------------
 app.get('/api/health', async () => ({ ok: true }));
