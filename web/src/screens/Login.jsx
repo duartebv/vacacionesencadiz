@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 import { useApp } from '../lib/store';
 import { api } from '../lib/api';
 
@@ -14,8 +14,8 @@ export default function Login() {
   const [jugador, setJugador] = useState('Iago');
   const [busy, setBusy] = useState(false);
 
-  if (role === 'kid') return nav('/', { replace: true });
-  if (role === 'parent') return nav('/padres', { replace: true });
+  if (role === 'kid') return <Navigate to="/" replace />;
+  if (role === 'parent') return <Navigate to="/padres" replace />;
 
   async function entrarKid() {
     await api.loginKid();
